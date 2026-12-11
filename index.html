@@ -2460,8 +2460,15 @@
       }
       // NightWave Studio navigation and local preferences.
       document.getElementById('closeWorkspacePopBtn').addEventListener('click', closeWorkspacePop);
-      document.getElementById('workspacePopModal').addEventListener('click', (e) => {
-        if (e.target && e.target.id === 'workspacePopModal') closeWorkspacePop();
+      document.addEventListener('click', (e) => {
+        const modal = document.getElementById('workspacePopModal');
+        if (!modal || !modal.classList.contains('open')) return;
+        if (e.target && e.target.closest && (
+          e.target.closest('.workspace-pop-dialog') ||
+          e.target.closest('.sidebar') ||
+          e.target.closest('.modal-backdrop')
+        )) return;
+        closeWorkspacePop();
       });
       document.getElementById('popNewPlaylistBtn').addEventListener('click', () => {
         closeWorkspacePop();

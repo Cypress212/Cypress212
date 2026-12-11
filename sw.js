@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nightwave-studio-cache-v11';
+const CACHE_NAME = 'nightwave-studio-cache-v12';
 const CORE_ASSETS = [
   './',
   './index.html',
