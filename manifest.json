@@ -2,7 +2,7 @@
   "id": "./",
   "name": "NightWave",
   "short_name": "NightWave",
-  "description": "Your personal offline music and podcast player.",
+  "description": "Your personal offline music player with playlists, equalizer, sleep timer, and a dedicated settings centre.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
