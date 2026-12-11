@@ -1,14 +1,14 @@
 {
   "id": "./",
-  "name": "NightWave",
+  "name": "NightWave Studio",
   "short_name": "NightWave",
-  "description": "Your personal offline music player with playlists, equalizer, sleep timer, and a dedicated settings centre.",
+  "description": "A minimalist local music player with library management, equalizer and sleep timer.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#080b12",
-  "theme_color": "#25d6e8",
+  "background_color": "#242424",
+  "theme_color": "#242424",
   "prefer_related_applications": false,
   "icons": [
     {
