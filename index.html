@@ -964,7 +964,7 @@
     #headerTimerBtn,#headerEqBtn { display:none; }
     .main-grid {
       grid-column:2; grid-row:2; min-width:0; padding:22px 28px 28px;
-      display:grid; grid-template-columns:minmax(320px,.88fr) minmax(430px,1.12fr);
+      display:grid; grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
       align-items:stretch; gap:20px;
     }
     .card {
@@ -1007,7 +1007,7 @@
     .chip-btn.active { color:#e4e4e4;background:#303030;border-color:rgba(255,255,255,.09); }
     .mute-btn { color:#aaa; }
     .shortcut-hint { color:#696969;font-size:.66rem; }
-    .panel-tabs { margin-bottom:16px; }
+    .panel-tabs { margin-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0; }
     .tab-bar { display:none; }
     #newPlaylistBtn { margin-left:auto; }
     .workspace-heading { margin:1px 0 18px; }
@@ -1052,7 +1052,9 @@
     .timer-countdown { color:#eee; }
     .settings-group { margin-bottom:13px;padding:16px 17px;border-radius:14px;background:#262626;border:1px solid rgba(255,255,255,.035);box-shadow:inset 2px 2px 6px rgba(0,0,0,.13),inset -2px -2px 6px rgba(255,255,255,.012); }
     .settings-group-title { margin-bottom:7px;color:#777;font-size:.6rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase; }
-    .settings-row { min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid rgba(255,255,255,.045); }
+    .settings-row { min-height:58px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.045);min-width:0; }
+    .settings-row > div { min-width:0;flex:1 1 180px; }
+    .settings-row > button, .settings-row > select, .settings-row > span { flex-shrink:0; }
     .settings-row:first-of-type { border-top:0; }
     .settings-row strong { display:block;color:#dedede;font-size:.78rem;font-weight:550; }
     .settings-row small { display:block;margin-top:4px;color:#858585;font-size:.68rem; }
@@ -1074,10 +1076,11 @@
     html[data-studio-theme="light"] .card { background:#ededed;box-shadow:8px 8px 20px rgba(0,0,0,.10),-7px -7px 18px rgba(255,255,255,.65); }
     html[data-studio-theme="light"] .settings-group,html[data-studio-theme="light"] .track-row,html[data-studio-theme="light"] .dropzone { background:#e9e9e9; }
     html[data-studio-theme="light"] .settings-row strong,html[data-studio-theme="light"] .workspace-heading h2 { color:#292929; }
-    @media(max-width:1050px) {
-      .app-shell { grid-template-columns:190px minmax(0,1fr); }
-      .main-grid { grid-template-columns:minmax(285px,.85fr) minmax(350px,1.15fr);padding:18px;gap:14px; }
-      .card { padding:17px; }
+    @media(max-width:1120px) {
+      .app-shell { grid-template-columns:196px minmax(0,1fr); }
+      .topbar { padding:12px 18px; }
+      .main-grid { grid-template-columns:minmax(0,1fr);padding:18px;gap:16px; }
+      .card { padding:18px; }
     }
     @media(max-width:780px) {
       .app-shell { display:flex;flex-direction:column; }
@@ -1107,6 +1110,100 @@
       .volume-wrap { max-width:none; }
       .settings-row { align-items:flex-start; }
       .settings-row > div { max-width:65%; }
+    }
+
+      @keyframes workspacePopIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes cardPulsePop {
+      0% { transform: scale(0.985); }
+      60% { transform: scale(1.008); }
+      100% { transform: scale(1); }
+    }
+    .panel-card.pop-active {
+      animation: cardPulsePop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .workspace-pop-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 90;
+    }
+    .workspace-pop-backdrop.open {
+      display: flex;
+    }
+    .workspace-pop-dialog {
+      width: 100%;
+      max-width: 540px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--card, #282828);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 22px;
+      padding: 22px 24px 24px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+      animation: workspacePopIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+    html[data-studio-theme="light"] .workspace-pop-dialog {
+      background: #ededed;
+      border-color: rgba(0, 0, 0, 0.12);
+    }
+    .workspace-pop-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    html[data-studio-theme="light"] .workspace-pop-head {
+      border-bottom-color: rgba(0, 0, 0, 0.08);
+    }
+    .workspace-pop-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: var(--text-muted, #999);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.9rem;
+    }
+    .workspace-pop-close:hover { color: var(--text, #eee); background: rgba(255, 255, 255, 0.12); }
+    .pop-playlist-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .pop-playlist-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--text, #eee);
+      font-size: 0.84rem;
+      text-align: left;
+      width: 100%;
+    }
+    .pop-playlist-item:hover { background: rgba(255, 255, 255, 0.08); }
+    .pop-playlist-item.active { border-color: rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.1); }
+    html[data-studio-theme="light"] .pop-playlist-item {
+      background: rgba(0, 0, 0, 0.04);
+      border-color: rgba(0, 0, 0, 0.08);
+      color: #292929;
     }
 
   </style>
@@ -1289,6 +1386,28 @@
         </div>
 
         <!-- TAB 2: Equalizer -->
+      </section>
+    </main>
+  </div>
+
+  <!-- New Playlist Modal -->
+  
+  <!-- Workspace Pop-out Modal -->
+  <div class="workspace-pop-backdrop" id="workspacePopModal" aria-hidden="true">
+    <div class="workspace-pop-dialog" role="dialog" aria-modal="true" aria-labelledby="workspacePopTitle">
+      <div class="workspace-pop-head">
+        <span class="workspace-kicker" id="workspacePopTitle" style="margin:0;">WORKSPACE</span>
+        <button class="workspace-pop-close" id="closeWorkspacePopBtn" type="button" aria-label="Close workspace">✕</button>
+      </div>
+      <div id="tab-playlists" class="tab-panel hidden">
+        <div class="workspace-heading" style="margin-bottom:10px;">
+          <div class="workspace-kicker">COLLECTIONS</div>
+          <h2>Playlists</h2>
+          <p>Switch collections or create a new playlist.</p>
+        </div>
+        <button class="btn btn-primary" id="popNewPlaylistBtn" type="button">+ New Playlist</button>
+        <div class="pop-playlist-list" id="popPlaylistList"></div>
+      </div>
         <div id="tab-equalizer" class="tab-panel hidden">
           <div class="eq-presets" id="eqPresets"></div>
           <div class="eq-grid" id="eqGrid"></div>
@@ -1379,11 +1498,10 @@
             <button class="btn btn-ghost" id="cancelTimerBtn" type="button">Cancel Timer</button>
           </div>
         </div>
-      </section>
-    </main>
+
+    </div>
   </div>
 
-  <!-- New Playlist Modal -->
   <div class="modal-backdrop" id="playlistModal">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="playlistModalTitle">
       <div class="modal-header">
@@ -2102,20 +2220,91 @@
         document.getElementById('assignModal').classList.add('open');
       }
 
-      function switchTab(tabName) {
-        const target = tabName === 'playlists' ? 'library' : tabName;
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === target));
-        ['library', 'equalizer', 'timer', 'settings'].forEach(t => {
-          const panel = document.getElementById('tab-' + t);
-          if (panel) panel.classList.toggle('hidden', t !== target);
+      function renderPopPlaylists() {
+        const list = document.getElementById('popPlaylistList');
+        if (!list) return;
+        list.innerHTML = '';
+        state.playlists.forEach(pl => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pop-playlist-item' + (pl.id === state.activePlaylistId ? ' active' : '');
+          const count = pl.builtin ? state.tracks.length : state.tracks.filter(t => pl.trackIds.includes(t.id)).length;
+          const left = document.createElement('span');
+          left.textContent = pl.name;
+          const right = document.createElement('span');
+          right.style.opacity = '0.65';
+          right.textContent = count + (count === 1 ? ' track' : ' tracks');
+          btn.appendChild(left);
+          btn.appendChild(right);
+          btn.addEventListener('click', () => {
+            state.activePlaylistId = pl.id;
+            renderPlaylists();
+            renderTracks();
+            closeWorkspacePop();
+          });
+          list.appendChild(btn);
         });
+      }
+
+      function closeWorkspacePop() {
+        const modal = document.getElementById('workspacePopModal');
+        if (modal) {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        }
         document.querySelectorAll('.side-nav-btn').forEach(b => {
-          b.classList.toggle('active', b.dataset.nav === tabName || (tabName === 'playlists' && b.dataset.nav === 'playlists'));
+          b.classList.toggle('active', b.dataset.nav === 'library');
         });
-        const heading = document.querySelector('#tab-library .workspace-heading');
-        if (heading) heading.querySelector('h2').textContent = tabName === 'playlists' ? 'Playlists' : 'Your Library';
+      }
+
+      function switchTab(tabName) {
+        const modal = document.getElementById('workspacePopModal');
+        const popTitle = document.getElementById('workspacePopTitle');
+        document.querySelectorAll('.side-nav-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.nav === tabName);
+        });
+
+        if (tabName === 'library') {
+          closeWorkspacePop();
+          const libPanel = document.getElementById('tab-library');
+          if (libPanel) libPanel.classList.remove('hidden');
+          const card = document.querySelector('.panel-card');
+          if (card) {
+            card.classList.remove('pop-active');
+            void card.offsetWidth;
+            card.classList.add('pop-active');
+            if (window.innerWidth <= 1120) {
+              card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }
+          return;
+        }
+
+        ['playlists', 'equalizer', 'timer', 'settings'].forEach(t => {
+          const panel = document.getElementById('tab-' + t);
+          if (panel) panel.classList.toggle('hidden', t !== tabName);
+        });
+        if (tabName === 'playlists') renderPopPlaylists();
+        const titles = { playlists: 'PLAYLISTS', equalizer: 'AUDIO STUDIO', timer: 'SLEEP TIMER', settings: 'PREFERENCES' };
+        if (popTitle) popTitle.textContent = titles[tabName] || 'WORKSPACE';
+        if (modal) {
+          modal.classList.add('open');
+          modal.setAttribute('aria-hidden', 'false');
+        }
       }
       // NightWave Studio navigation and local preferences.
+      document.getElementById('closeWorkspacePopBtn').addEventListener('click', closeWorkspacePop);
+      document.getElementById('workspacePopModal').addEventListener('click', (e) => {
+        if (e.target && e.target.id === 'workspacePopModal') closeWorkspacePop();
+      });
+      document.getElementById('popNewPlaylistBtn').addEventListener('click', () => {
+        closeWorkspacePop();
+        document.getElementById('newPlaylistBtn').click();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeWorkspacePop();
+      });
+
       document.querySelectorAll('.side-nav-btn').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.nav));
       });
