@@ -1247,113 +1247,121 @@
       flex-shrink: 0;
     }
 
-    /* Theme 1: Matte Charcoal (Default) */
+    /* Charcoal (Default) */
     html[data-studio-theme="charcoal"], html[data-studio-theme="dark"] {
       --bg: #18181a; --bg-elevated: #202023; --card: #242427; --card-hover: #2c2c30;
       --text: #f0f0f2; --text-muted: #9898a0; --text-dim: #66666e; --accent: #e4e4e7;
     }
 
-    /* Theme 2: Midnight Indigo */
-    html[data-studio-theme="indigo"] {
-      --bg: #0f1420; --bg-elevated: #151c2c; --card: #192236; --card-hover: #202c44;
-      --text: #edf2ff; --text-muted: #94a3c4; --text-dim: #5e6d8f; --accent: #60a5fa;
+    /* 2. Nordic Slate */
+    html[data-studio-theme="nordic"] {
+      --bg: #161a20; --bg-elevated: #1c2129; --card: #222832; --card-hover: #2b323f;
+      --text: #eef3f8; --text-muted: #94a3b8; --text-dim: #64748b; --accent: #7dd3fc;
     }
-    html[data-studio-theme="indigo"] body,
-    html[data-studio-theme="indigo"] .app-shell { background: #0f1420; color: #edf2ff; }
-    html[data-studio-theme="indigo"] .sidebar { background: #131a29; border-color: rgba(148,163,196,0.1); }
-    html[data-studio-theme="indigo"] .topbar { background: #121826; border-color: rgba(148,163,196,0.1); }
-    html[data-studio-theme="indigo"] .card,
-    html[data-studio-theme="indigo"] .workspace-pop-dialog { background: #192236; border-color: rgba(148,163,196,0.12); }
-    html[data-studio-theme="indigo"] .track-row,
-    html[data-studio-theme="indigo"] .settings-group,
-    html[data-studio-theme="indigo"] .dropzone,
-    html[data-studio-theme="indigo"] .eq-grid,
-    html[data-studio-theme="indigo"] .timer-status { background: #141c2c; border-color: rgba(148,163,196,0.1); }
-    html[data-studio-theme="indigo"] .track-row.playing,
-    html[data-studio-theme="indigo"] .pl-pill-wrap.active,
-    html[data-studio-theme="indigo"] .side-nav-btn.active { background: #222e47; border-color: rgba(96,165,250,0.45); }
-    html[data-studio-theme="indigo"] .side-nav-btn.active .nav-glyph,
-    html[data-studio-theme="indigo"] .local-indicator span { color: #60a5fa; }
-    html[data-studio-theme="indigo"] .local-indicator span { background: #60a5fa; }
+    html[data-studio-theme="nordic"] body,
+    html[data-studio-theme="nordic"] .app-shell { background: #161a20; color: #eef3f8; }
+    html[data-studio-theme="nordic"] .sidebar { background: #1c2129; border-color: rgba(125,211,252,0.1); }
+    html[data-studio-theme="nordic"] .topbar { background: #191e26; border-color: rgba(125,211,252,0.1); }
+    html[data-studio-theme="nordic"] .card,
+    html[data-studio-theme="nordic"] .workspace-pop-dialog { background: #222832; border-color: rgba(148,163,184,0.14); }
+    html[data-studio-theme="nordic"] .track-row,
+    html[data-studio-theme="nordic"] .settings-group,
+    html[data-studio-theme="nordic"] .dropzone,
+    html[data-studio-theme="nordic"] .eq-grid,
+    html[data-studio-theme="nordic"] .timer-status { background: #1c2129; border-color: rgba(148,163,184,0.12); }
+    html[data-studio-theme="nordic"] .track-row.playing,
+    html[data-studio-theme="nordic"] .pl-pill-wrap.active,
+    html[data-studio-theme="nordic"] .side-nav-btn.active { background: #2b323f; border-color: rgba(125,211,252,0.5); }
+    html[data-studio-theme="nordic"] .side-nav-btn.active .nav-glyph,
+    html[data-studio-theme="nordic"] .chip-btn.active { color: #7dd3fc; border-color: rgba(125,211,252,0.45); }
+    html[data-studio-theme="nordic"] .local-indicator span { background: #7dd3fc; }
 
-    /* Theme 3: Warm Espresso */
-    html[data-studio-theme="espresso"] {
-      --bg: #171311; --bg-elevated: #201a17; --card: #251e1a; --card-hover: #2f2621;
-      --text: #f5ede6; --text-muted: #b5a395; --text-dim: #78685c; --accent: #eab308;
+    /* 3. Desert Terracotta */
+    html[data-studio-theme="terracotta"] {
+      --bg: #181310; --bg-elevated: #201915; --card: #271e19; --card-hover: #322620;
+      --text: #f7eee8; --text-muted: #b99f90; --text-dim: #7c675b; --accent: #fb923c;
     }
-    html[data-studio-theme="espresso"] body,
-    html[data-studio-theme="espresso"] .app-shell { background: #171311; color: #f5ede6; }
-    html[data-studio-theme="espresso"] .sidebar { background: #1d1714; border-color: rgba(234,179,8,0.1); }
-    html[data-studio-theme="espresso"] .topbar { background: #1b1613; border-color: rgba(234,179,8,0.1); }
-    html[data-studio-theme="espresso"] .card,
-    html[data-studio-theme="espresso"] .workspace-pop-dialog { background: #251e1a; border-color: rgba(245,237,230,0.08); }
-    html[data-studio-theme="espresso"] .track-row,
-    html[data-studio-theme="espresso"] .settings-group,
-    html[data-studio-theme="espresso"] .dropzone,
-    html[data-studio-theme="espresso"] .eq-grid,
-    html[data-studio-theme="espresso"] .timer-status { background: #1e1815; border-color: rgba(245,237,230,0.07); }
-    html[data-studio-theme="espresso"] .track-row.playing,
-    html[data-studio-theme="espresso"] .pl-pill-wrap.active,
-    html[data-studio-theme="espresso"] .side-nav-btn.active { background: #332922; border-color: rgba(234,179,8,0.45); }
-    html[data-studio-theme="espresso"] .side-nav-btn.active .nav-glyph { color: #facc15; }
-    html[data-studio-theme="espresso"] .local-indicator span { background: #facc15; }
+    html[data-studio-theme="terracotta"] body,
+    html[data-studio-theme="terracotta"] .app-shell { background: #181310; color: #f7eee8; }
+    html[data-studio-theme="terracotta"] .sidebar { background: #201915; border-color: rgba(251,146,60,0.12); }
+    html[data-studio-theme="terracotta"] .topbar { background: #1d1713; border-color: rgba(251,146,60,0.12); }
+    html[data-studio-theme="terracotta"] .card,
+    html[data-studio-theme="terracotta"] .workspace-pop-dialog { background: #271e19; border-color: rgba(247,238,232,0.09); }
+    html[data-studio-theme="terracotta"] .track-row,
+    html[data-studio-theme="terracotta"] .settings-group,
+    html[data-studio-theme="terracotta"] .dropzone,
+    html[data-studio-theme="terracotta"] .eq-grid,
+    html[data-studio-theme="terracotta"] .timer-status { background: #201915; border-color: rgba(247,238,232,0.08); }
+    html[data-studio-theme="terracotta"] .track-row.playing,
+    html[data-studio-theme="terracotta"] .pl-pill-wrap.active,
+    html[data-studio-theme="terracotta"] .side-nav-btn.active { background: #322620; border-color: rgba(251,146,60,0.5); }
+    html[data-studio-theme="terracotta"] .side-nav-btn.active .nav-glyph,
+    html[data-studio-theme="terracotta"] .chip-btn.active { color: #fb923c; border-color: rgba(251,146,60,0.45); }
+    html[data-studio-theme="terracotta"] .local-indicator span { background: #fb923c; }
 
-    /* Theme 4: Forest Moss */
-    html[data-studio-theme="forest"] {
-      --bg: #0f1714; --bg-elevated: #15211c; --card: #192822; --card-hover: #21342c;
-      --text: #eaf5ef; --text-muted: #93b0a2; --text-dim: #5d786b; --accent: #34d399;
+    /* 5. Studio Olive */
+    html[data-studio-theme="olive"] {
+      --bg: #121510; --bg-elevated: #181c15; --card: #1f241b; --card-hover: #282e23;
+      --text: #eff4ea; --text-muted: #98a68e; --text-dim: #627058; --accent: #a3e635;
     }
-    html[data-studio-theme="forest"] body,
-    html[data-studio-theme="forest"] .app-shell { background: #0f1714; color: #eaf5ef; }
-    html[data-studio-theme="forest"] .sidebar { background: #131e19; border-color: rgba(52,211,153,0.1); }
-    html[data-studio-theme="forest"] .topbar { background: #121c18; border-color: rgba(52,211,153,0.1); }
-    html[data-studio-theme="forest"] .card,
-    html[data-studio-theme="forest"] .workspace-pop-dialog { background: #192822; border-color: rgba(234,245,239,0.08); }
-    html[data-studio-theme="forest"] .track-row,
-    html[data-studio-theme="forest"] .settings-group,
-    html[data-studio-theme="forest"] .dropzone,
-    html[data-studio-theme="forest"] .eq-grid,
-    html[data-studio-theme="forest"] .timer-status { background: #14201b; border-color: rgba(234,245,239,0.07); }
-    html[data-studio-theme="forest"] .track-row.playing,
-    html[data-studio-theme="forest"] .pl-pill-wrap.active,
-    html[data-studio-theme="forest"] .side-nav-btn.active { background: #22372e; border-color: rgba(52,211,153,0.45); }
-    html[data-studio-theme="forest"] .side-nav-btn.active .nav-glyph { color: #34d399; }
-    html[data-studio-theme="forest"] .local-indicator span { background: #34d399; }
+    html[data-studio-theme="olive"] body,
+    html[data-studio-theme="olive"] .app-shell { background: #121510; color: #eff4ea; }
+    html[data-studio-theme="olive"] .sidebar { background: #181c15; border-color: rgba(163,230,53,0.12); }
+    html[data-studio-theme="olive"] .topbar { background: #161a13; border-color: rgba(163,230,53,0.12); }
+    html[data-studio-theme="olive"] .card,
+    html[data-studio-theme="olive"] .workspace-pop-dialog { background: #1f241b; border-color: rgba(239,244,234,0.09); }
+    html[data-studio-theme="olive"] .track-row,
+    html[data-studio-theme="olive"] .settings-group,
+    html[data-studio-theme="olive"] .dropzone,
+    html[data-studio-theme="olive"] .eq-grid,
+    html[data-studio-theme="olive"] .timer-status { background: #181c15; border-color: rgba(239,244,234,0.08); }
+    html[data-studio-theme="olive"] .track-row.playing,
+    html[data-studio-theme="olive"] .pl-pill-wrap.active,
+    html[data-studio-theme="olive"] .side-nav-btn.active { background: #282e23; border-color: rgba(163,230,53,0.5); }
+    html[data-studio-theme="olive"] .side-nav-btn.active .nav-glyph,
+    html[data-studio-theme="olive"] .chip-btn.active { color: #a3e635; border-color: rgba(163,230,53,0.45); }
+    html[data-studio-theme="olive"] .local-indicator span { background: #a3e635; }
 
-    /* Theme 5: Clean Paper (Light) */
-    html[data-studio-theme="paper"], html[data-studio-theme="light"] {
-      --bg: #f1efe9; --bg-elevated: #f8f7f3; --card: #ffffff; --card-hover: #f4f2ec;
-      --text: #1c1b18; --text-muted: #6b6860; --text-dim: #9c988e; --accent: #1c1b18;
+    /* 6. Warm Sand (Light) */
+    html[data-studio-theme="sand"], html[data-studio-theme="light"] {
+      --bg: #eae3d5; --bg-elevated: #e1d8c7; --card: #f7f3eb; --card-hover: #efe9dc;
+      --text: #1f1b16; --text-muted: #6f6558; --text-dim: #9c9182; --accent: #b45309;
     }
-    html[data-studio-theme="paper"] body,
-    html[data-studio-theme="paper"] .app-shell,
+    html[data-studio-theme="sand"] body,
+    html[data-studio-theme="sand"] .app-shell,
     html[data-studio-theme="light"] body,
-    html[data-studio-theme="light"] .app-shell { background: #f1efe9; color: #1c1b18; }
-    html[data-studio-theme="paper"] .sidebar,
-    html[data-studio-theme="light"] .sidebar { background: #e8e5dd; border-color: rgba(0,0,0,0.08); }
-    html[data-studio-theme="paper"] .topbar,
-    html[data-studio-theme="light"] .topbar { background: #f1efe9; border-color: rgba(0,0,0,0.08); }
-    html[data-studio-theme="paper"] .card,
-    html[data-studio-theme="paper"] .workspace-pop-dialog,
+    html[data-studio-theme="light"] .app-shell { background: #eae3d5; color: #1f1b16; }
+    html[data-studio-theme="sand"] .sidebar,
+    html[data-studio-theme="light"] .sidebar { background: #e1d8c7; border-color: rgba(31,27,22,0.09); }
+    html[data-studio-theme="sand"] .topbar,
+    html[data-studio-theme="light"] .topbar { background: #eae3d5; border-color: rgba(31,27,22,0.09); }
+    html[data-studio-theme="sand"] .card,
+    html[data-studio-theme="sand"] .workspace-pop-dialog,
     html[data-studio-theme="light"] .card,
-    html[data-studio-theme="light"] .workspace-pop-dialog { background: #ffffff; border-color: rgba(0,0,0,0.08); box-shadow: 0 12px 30px rgba(0,0,0,0.07); color: #1c1b18; }
-    html[data-studio-theme="paper"] .track-row,
-    html[data-studio-theme="paper"] .settings-group,
-    html[data-studio-theme="paper"] .dropzone,
-    html[data-studio-theme="paper"] .eq-grid,
-    html[data-studio-theme="paper"] .timer-status,
+    html[data-studio-theme="light"] .workspace-pop-dialog { background: #f7f3eb; border-color: rgba(31,27,22,0.09); box-shadow: 0 12px 30px rgba(31,27,22,0.08); color: #1f1b16; }
+    html[data-studio-theme="sand"] .track-row,
+    html[data-studio-theme="sand"] .settings-group,
+    html[data-studio-theme="sand"] .dropzone,
+    html[data-studio-theme="sand"] .eq-grid,
+    html[data-studio-theme="sand"] .timer-status,
     html[data-studio-theme="light"] .track-row,
     html[data-studio-theme="light"] .settings-group,
-    html[data-studio-theme="light"] .dropzone { background: #f6f4ef; border-color: rgba(0,0,0,0.07); color: #1c1b18; }
-    html[data-studio-theme="paper"] .settings-row strong,
-    html[data-studio-theme="paper"] .workspace-heading h2,
-    html[data-studio-theme="paper"] .track-row-name,
-    html[data-studio-theme="light"] .settings-row strong,
-    html[data-studio-theme="light"] .workspace-heading h2 { color: #1c1b18; }
-    html[data-studio-theme="paper"] .theme-swatch-btn,
-    html[data-studio-theme="light"] .theme-swatch-btn { background: rgba(0,0,0,0.05); border-color: rgba(0,0,0,0.1); color: #555; }
-    html[data-studio-theme="paper"] .theme-swatch-btn.active,
-    html[data-studio-theme="light"] .theme-swatch-btn.active { background: #1c1b18; color: #fff; border-color: #1c1b18; }
+    html[data-studio-theme="light"] .dropzone { background: #efe9dc; border-color: rgba(31,27,22,0.08); color: #1f1b16; }
+    html[data-studio-theme="sand"] .track-row.playing,
+    html[data-studio-theme="sand"] .pl-pill-wrap.active,
+    html[data-studio-theme="sand"] .side-nav-btn.active { background: #e5dccb; border-color: rgba(180,83,9,0.5); color: #1f1b16; }
+    html[data-studio-theme="sand"] .side-nav-btn.active .nav-glyph { color: #b45309; }
+    html[data-studio-theme="sand"] .local-indicator span { background: #b45309; }
+    html[data-studio-theme="sand"] .settings-row strong,
+    html[data-studio-theme="sand"] .workspace-heading h2,
+    html[data-studio-theme="sand"] .track-row-name,
+    html[data-studio-theme="sand"] .btn-primary,
+    html[data-studio-theme="sand"] .settings-action,
+    html[data-studio-theme="sand"] .pl-pill { color: #1f1b16; }
+    html[data-studio-theme="sand"] .btn-primary { background: #e5dccb; border-color: rgba(180,83,9,0.35); box-shadow: none; }
+    html[data-studio-theme="sand"] .theme-swatch-btn { background: rgba(31,27,22,0.06); border-color: rgba(31,27,22,0.12); color: #5c5347; }
+    html[data-studio-theme="sand"] .theme-swatch-btn.active { background: #1f1b16; color: #f7f3eb; border-color: #1f1b16; }
+
 
 
   </style>
@@ -1595,10 +1603,10 @@
               <div><strong>Interface theme</strong><small>Pick a color mood for your workspace.</small></div>
               <div class="theme-picker-grid" id="themePickerGrid">
                 <button class="theme-swatch-btn active" data-theme-pick="charcoal" type="button"><span class="theme-dot" style="background:#2b2b2e;"></span>Charcoal</button>
-                <button class="theme-swatch-btn" data-theme-pick="indigo" type="button"><span class="theme-dot" style="background:#3b82f6;"></span>Midnight Indigo</button>
-                <button class="theme-swatch-btn" data-theme-pick="espresso" type="button"><span class="theme-dot" style="background:#d97706;"></span>Warm Espresso</button>
-                <button class="theme-swatch-btn" data-theme-pick="forest" type="button"><span class="theme-dot" style="background:#10b981;"></span>Forest Moss</button>
-                <button class="theme-swatch-btn" data-theme-pick="paper" type="button"><span class="theme-dot" style="background:#f1efe9;"></span>Clean Paper</button>
+                <button class="theme-swatch-btn" data-theme-pick="nordic" type="button"><span class="theme-dot" style="background:#7dd3fc;"></span>Nordic Slate</button>
+                <button class="theme-swatch-btn" data-theme-pick="terracotta" type="button"><span class="theme-dot" style="background:#fb923c;"></span>Desert Terracotta</button>
+                <button class="theme-swatch-btn" data-theme-pick="olive" type="button"><span class="theme-dot" style="background:#a3e635;"></span>Studio Olive</button>
+                <button class="theme-swatch-btn" data-theme-pick="sand" type="button"><span class="theme-dot" style="background:#eae3d5;"></span>Warm Sand</button>
               </div>
             </div>
             <div class="settings-row">
@@ -2469,8 +2477,8 @@
 
       const THEME_META_COLORS = {
         charcoal: '#18181a', dark: '#18181a',
-        indigo: '#0f1420', espresso: '#171311',
-        forest: '#0f1714', paper: '#f1efe9', light: '#f1efe9'
+        nordic: '#161a20', terracotta: '#181310',
+        olive: '#121510', sand: '#eae3d5', light: '#eae3d5'
       };
       let savedTheme = 'charcoal';
       let savedVisualizer = 'record';
@@ -2482,7 +2490,7 @@
       } catch (e) {}
 
       function setStudioTheme(theme) {
-        const normalized = theme === 'dark' ? 'charcoal' : (theme === 'light' ? 'paper' : theme);
+        const normalized = theme === 'dark' ? 'charcoal' : (theme === 'light' ? 'sand' : theme);
         document.documentElement.dataset.studioTheme = normalized;
         document.querySelectorAll('[data-theme-pick]').forEach(btn => {
           btn.classList.toggle('active', btn.dataset.themePick === normalized);
