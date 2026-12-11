@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#07080d" />
-  <meta name="description" content="NightWave — Offline-ready dark-mode music and podcast player with local audio loading, playlists, 5-band equalizer, and sleep timer." />
-  <title>NightWave — Offline Music &amp; Podcast Player</title>
+  <meta name="description" content="NightWave — Your personal offline music and podcast player." />
+  <title>NightWave — Your personal listening space</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
@@ -880,6 +880,385 @@
       color: var(--text-muted);
       font-size: 0.85rem;
     }
+
+    /* NIGHTWAVE — refreshed interface */
+    :root {
+      --bg: #080b12;
+      --bg-elevated: #0e1420;
+      --card: #111a28;
+      --card-hover: #182538;
+      --border: rgba(164, 190, 220, .10);
+      --border-strong: rgba(164, 190, 220, .20);
+      --text: #f4f8fc;
+      --text-muted: #9aacc0;
+      --text-dim: #718398;
+      --accent: #25d6e8;
+      --accent-soft: rgba(37, 214, 232, .12);
+      --accent-strong: #18b9d0;
+      --emerald: #37d6a2;
+      --radius: 22px;
+      --radius-sm: 13px;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .28);
+    }
+
+    html, body {
+      min-height: 100%;
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(24, 185, 208, .12), transparent 32rem),
+        radial-gradient(ellipse at 92% 18%, rgba(55, 214, 162, .08), transparent 30rem),
+        #080b12;
+    }
+    body { letter-spacing: -.01em; }
+    .app-shell {
+      max-width: 1440px;
+      padding: 28px clamp(16px, 3vw, 44px) 42px;
+      gap: 24px;
+    }
+    .topbar {
+      padding: 15px 18px;
+      border-radius: 18px;
+      background: rgba(15, 22, 34, .82);
+      border-color: rgba(164, 190, 220, .12);
+      box-shadow: 0 12px 40px rgba(0,0,0,.16);
+      backdrop-filter: blur(22px);
+    }
+    .brand { gap: 13px; }
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      padding: 0;
+      overflow: hidden;
+      border-radius: 13px;
+      background: transparent;
+      box-shadow: 0 0 28px rgba(37, 214, 232, .15);
+    }
+    .brand-icon img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .brand-title { font-size: 1.15rem; letter-spacing: -.045em; }
+    .brand-sub { margin-top: 3px; font-size: .76rem; color: #8fa3b9; }
+    .status-badge {
+      padding: 4px 9px;
+      background: rgba(55, 214, 162, .10);
+      border: 1px solid rgba(55, 214, 162, .16);
+      font-size: .66rem;
+      letter-spacing: .03em;
+    }
+    .topbar-actions { gap: 9px; }
+    .btn {
+      min-height: 39px;
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-size: .8rem;
+      font-weight: 700;
+    }
+    .btn-primary {
+      color: #031318;
+      background: linear-gradient(115deg, #29d7e8, #43d6a6);
+      box-shadow: 0 7px 22px rgba(37, 214, 232, .18);
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,.035);
+      border-color: rgba(164,190,220,.12);
+      color: #c5d2df;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,.075); border-color: rgba(164,190,220,.24); }
+    .main-grid {
+      grid-template-columns: minmax(330px, 410px) minmax(0, 1fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+    .card {
+      border-radius: 23px;
+      padding: 22px;
+      background: linear-gradient(155deg, rgba(19,29,44,.98), rgba(13,20,32,.98));
+      border: 1px solid rgba(164,190,220,.11);
+      box-shadow: 0 18px 55px rgba(0,0,0,.22);
+    }
+    .player-card { gap: 18px; }
+    .player-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .eyebrow {
+      color: #7e96ad;
+      font-size: .66rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+    }
+    .live-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #8ba2b8;
+      font-size: .64rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+    }
+    .live-indicator i {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 12px rgba(55,214,162,.7);
+    }
+    .visualizer-wrap {
+      height: 228px;
+      border-radius: 17px;
+      border: 1px solid rgba(37,214,232,.15);
+      background:
+        radial-gradient(ellipse at 50% 65%, rgba(37,214,232,.13), transparent 55%),
+        linear-gradient(145deg, #101f31, #0a111d 75%);
+      box-shadow: inset 0 1px rgba(255,255,255,.035);
+    }
+    .visualizer-overlay {
+      padding: 17px;
+      background: linear-gradient(to top, rgba(5,10,18,.92), rgba(5,10,18,.16) 90%);
+    }
+    .track-title { font-size: 1.08rem; font-weight: 750; }
+    .track-artist { color: #9aadc0; font-size: .8rem; }
+    .pill-tag {
+      color: #a8f4ed;
+      background: rgba(37,214,232,.12);
+      border: 1px solid rgba(37,214,232,.17);
+      border-radius: 7px;
+      font-size: .62rem;
+      letter-spacing: .08em;
+    }
+    .scrubber-wrap { gap: 9px; }
+    input[type="range"] { height: 5px; background: rgba(166,190,215,.16); }
+    input[type="range"]::-webkit-slider-thumb {
+      width: 13px; height: 13px;
+      background: #38d9db;
+      border: 2px solid #101a28;
+      box-shadow: 0 0 0 4px rgba(37,214,232,.13);
+    }
+    .time-row { color: #8195aa; font-size: .72rem; }
+    .transport { justify-content: space-around; padding: 1px 0; }
+    .icon-btn { width: 38px; height: 38px; color: #8ea2b8; }
+    .icon-btn:hover { background: rgba(255,255,255,.07); color: #f4f8fc; }
+    .icon-btn.active { color: var(--accent); background: var(--accent-soft); }
+    .play-btn {
+      width: 62px; height: 62px;
+      background: linear-gradient(135deg, #2bd8e8, #43d7a4);
+      box-shadow: 0 9px 28px rgba(37,214,232,.22);
+    }
+    .secondary-controls {
+      padding-top: 15px;
+      border-top-color: rgba(164,190,220,.10);
+      gap: 12px;
+    }
+    .chip-btn {
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: rgba(255,255,255,.035);
+      color: #93a7bc;
+      font-size: .7rem;
+    }
+    .chip-btn.active {
+      color: #5de2e6;
+      background: rgba(37,214,232,.10);
+      border-color: rgba(37,214,232,.24);
+    }
+    .volume-wrap { max-width: 130px; }
+    .player-footnote {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 3px;
+      color: #62788f;
+      font-size: .67rem;
+    }
+    .shortcut-hint { color: #62788f; font-size: .67rem; }
+    .shortcut-hint span:first-child { display: none; }
+    .main-grid > section:nth-child(2) { min-width: 0; }
+    .panel-tabs {
+      margin: -2px -2px 18px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(164,190,220,.10);
+    }
+    .tab-bar {
+      padding: 4px;
+      border-radius: 12px;
+      background: #0b121d;
+      border-color: rgba(164,190,220,.10);
+    }
+    .tab-btn {
+      padding: 9px 13px;
+      border-radius: 9px;
+      color: #8297ad;
+      font-size: .78rem;
+    }
+    .tab-btn.active {
+      color: #e9f7fb;
+      background: linear-gradient(135deg, rgba(37,214,232,.15), rgba(55,214,162,.09));
+      box-shadow: inset 0 0 0 1px rgba(37,214,232,.14);
+    }
+    .library-intro {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 3px 0 20px;
+    }
+    .library-intro h2 {
+      margin-top: 7px;
+      color: #f4f8fc;
+      font-size: clamp(1.35rem, 2vw, 1.8rem);
+      line-height: 1.1;
+      letter-spacing: -.055em;
+    }
+    .library-intro p { margin-top: 7px; color: #8297ad; font-size: .8rem; }
+    .library-count {
+      padding: 7px 10px;
+      color: #83a0b5;
+      border: 1px solid rgba(164,190,220,.12);
+      border-radius: 8px;
+      background: rgba(255,255,255,.025);
+      font-size: .61rem;
+      font-weight: 800;
+      letter-spacing: .11em;
+      white-space: nowrap;
+    }
+    .dropzone {
+      min-height: 78px;
+      margin-bottom: 17px;
+      padding: 15px 16px;
+      border: 1px dashed rgba(37,214,232,.30);
+      border-radius: 14px;
+      background: linear-gradient(110deg, rgba(37,214,232,.07), rgba(55,214,162,.035));
+    }
+    .dropzone-text { color: #8298ad; font-size: .75rem; }
+    .dropzone-text strong { font-size: .82rem; color: #dceaf4; }
+    .dropzone .btn { min-height: 34px; }
+    .playlist-pills { gap: 7px; margin-bottom: 15px; }
+    .pl-pill-wrap {
+      border-radius: 9px;
+      background: rgba(255,255,255,.025);
+      border-color: rgba(164,190,220,.10);
+    }
+    .pl-pill-wrap.active {
+      background: rgba(37,214,232,.09);
+      border-color: rgba(37,214,232,.24);
+    }
+    .pl-pill { padding: 7px 11px; font-size: .73rem; }
+    .library-toolbar { margin-bottom: 12px; }
+    .search-input {
+      min-height: 40px;
+      border-radius: 10px;
+      background: #0b121d;
+      border-color: rgba(164,190,220,.12);
+      color: #edf5fb;
+      font-size: .78rem;
+    }
+    .search-input::placeholder { color: #647b91; }
+    .track-list { max-height: 470px; gap: 7px; }
+    .track-row {
+      min-height: 62px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(8,14,23,.62);
+      border-color: rgba(164,190,220,.055);
+    }
+    .track-row:hover { background: #172538; border-color: rgba(164,190,220,.13); }
+    .track-row.playing {
+      background: linear-gradient(100deg, rgba(37,214,232,.10), rgba(55,214,162,.045));
+      border-color: rgba(37,214,232,.25);
+    }
+    .track-index {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      color: #8aa0b6;
+      background: rgba(255,255,255,.045);
+    }
+    .track-row.playing .track-index { color: #07141a; background: linear-gradient(135deg,#2bd8e8,#43d7a4); }
+    .track-row-name { font-size: .82rem; color: #e7f0f7; }
+    .track-row-sub { margin-top: 3px; color: #758ba1; font-size: .69rem; }
+    .mini-btn {
+      padding: 7px 9px;
+      border-radius: 8px;
+      color: #91a7bb;
+      background: rgba(255,255,255,.045);
+      font-size: .68rem;
+    }
+    .empty-state {
+      padding: 42px 18px;
+      border-radius: 14px;
+      border-color: rgba(164,190,220,.16);
+      color: #8196ab;
+      background: rgba(8,14,23,.45);
+    }
+    .eq-grid {
+      background: #0b121d;
+      border-color: rgba(164,190,220,.10);
+      border-radius: 15px;
+    }
+    .eq-db { color: #54dce5; }
+    .eq-freq { color: #8ba0b5; }
+    .timer-tile {
+      background: #0b121d;
+      border-color: rgba(164,190,220,.10);
+      border-radius: 12px;
+    }
+    .timer-tile.active {
+      color: #5de2e6;
+      background: rgba(37,214,232,.10);
+      border-color: rgba(37,214,232,.28);
+    }
+    .timer-status {
+      background: #0b121d;
+      border-color: rgba(164,190,220,.10);
+      border-radius: 14px;
+    }
+    .timer-countdown { color: #56dce4; }
+    .modal {
+      border-radius: 18px;
+      background: #121d2b;
+      border-color: rgba(164,190,220,.18);
+    }
+    .toast {
+      border-radius: 12px;
+      background: #142235;
+      border-color: rgba(164,190,220,.18);
+      border-left-color: var(--accent);
+    }
+    @media (max-width: 859px) {
+      .app-shell { padding: 14px 13px 26px; gap: 14px; }
+      .topbar { padding: 12px; }
+      .topbar-actions { width: 100%; }
+      .topbar-actions .btn { flex: 1; }
+      .main-grid { grid-template-columns: 1fr; gap: 14px; }
+      .player-card { order: 0; }
+      .main-grid > section:nth-child(2) { order: 1; }
+      .visualizer-wrap { height: 210px; }
+      .card { padding: 17px; border-radius: 19px; }
+      .panel-tabs { align-items: flex-start; }
+      .tab-bar { max-width: 100%; overflow-x: auto; }
+      .tab-btn { white-space: nowrap; padding: 8px 10px; }
+      .library-intro { align-items: flex-start; }
+      .track-list { max-height: 360px; }
+    }
+    @media (max-width: 520px) {
+      .brand-sub { font-size: .69rem; }
+      .topbar-actions { display: grid; grid-template-columns: 1fr 1fr; }
+      #loadFilesBtn { grid-column: 1 / -1; }
+      .panel-tabs { display: block; }
+      .panel-tabs .tab-bar { display: flex; width: 100%; }
+      .panel-tabs .tab-btn { flex: 1; padding-inline: 7px; font-size: .69rem; }
+      #newPlaylistBtn { margin-top: 10px; width: 100%; }
+      .library-intro { display: block; }
+      .library-count { display: inline-flex; margin-top: 12px; }
+      .dropzone { align-items: flex-start; }
+      .dropzone .btn { width: 100%; }
+      .library-toolbar { align-items: stretch; }
+      .library-toolbar .btn { width: auto; }
+      .track-row { padding: 9px; }
+      .track-row-actions { gap: 3px; }
+      .mini-btn { padding: 6px 7px; font-size: .64rem; }
+      .player-footnote { display: none; }
+      .eq-grid { gap: 4px; padding-inline: 6px; }
+      .eq-slider-box { height: 112px; }
+      .eq-slider { width: 100px !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -887,17 +1266,11 @@
     <!-- Top Header -->
     <header class="topbar">
       <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 18V5l12-2v13"></path>
-            <circle cx="6" cy="18" r="3"></circle>
-            <circle cx="18" cy="16" r="3"></circle>
-          </svg>
-        </div>
+        <div class="brand-icon" aria-hidden="true"><img src="./icon-192.png" alt="" /></div>
         <div>
           <div class="brand-title">NightWave</div>
           <div class="brand-sub">
-            <span>Offline Music &amp; Podcast Player</span>
+            <span>Your personal listening space</span>
             <span class="status-badge" id="offlinePill">100% Local</span>
           </div>
         </div>
@@ -928,7 +1301,7 @@
     <main class="main-grid">
       <!-- Left: Now Playing -->
       <section class="card player-card" id="playerCard" aria-label="Now Playing">
-        <div class="visualizer-wrap">
+        <div class="player-heading"><span class="eyebrow">NOW PLAYING</span><span class="live-indicator"><i></i> LOCAL PLAYER</span></div><div class="visualizer-wrap">
           <canvas id="visualizerCanvas"></canvas>
           <div class="visualizer-overlay">
             <div class="track-meta">
@@ -995,17 +1368,17 @@
           </div>
         </div>
 
-        <div class="shortcut-hint">
+        <div class="player-footnote"><span>Made for uninterrupted listening</span><span class="shortcut-hint">
           <span>Space: Play/Pause · ←/→: -15s/+30s</span>
           <span>/: Search</span>
-        </div>
+        </span></div>
       </section>
 
       <!-- Right: Library / Equalizer / Sleep Timer -->
       <section class="card" aria-label="Library and Audio Controls">
         <div class="panel-tabs">
           <div class="tab-bar" role="tablist">
-            <button class="tab-btn active" data-tab="library" type="button" role="tab">Library &amp; Playlists</button>
+            <button class="tab-btn active" data-tab="library" type="button" role="tab">Your Library</button>
             <button class="tab-btn" data-tab="equalizer" type="button" role="tab">Equalizer</button>
             <button class="tab-btn" data-tab="timer" type="button" role="tab">Sleep Timer</button>
           </div>
@@ -1013,11 +1386,11 @@
         </div>
 
         <!-- TAB 1: Library & Playlists -->
-        <div id="tab-library" class="tab-panel">
+        <div id="tab-library" class="tab-panel"><div class="library-intro"><div><span class="eyebrow">YOUR COLLECTION</span><h2>Listen your way.</h2><p>Your tracks, playlists and saved audio in one place.</p></div><span class="library-count" id="libraryCount">LOCAL LIBRARY</span></div>
           <div class="dropzone" id="dropzone">
             <div class="dropzone-text">
-              <strong>Drop MP3, WAV, M4A, OGG, or FLAC files here</strong>
-              Files stay 100% on your device—nothing is uploaded.
+              <strong>Bring your music into NightWave</strong>
+              Drop audio files here or browse your device. Your files stay on your device.
             </div>
             <button class="btn btn-ghost" id="browseDropBtn" type="button">Browse Files</button>
           </div>
@@ -1026,7 +1399,7 @@
 
           <div class="library-toolbar">
             <input type="search" id="searchTracks" class="search-input" placeholder="Search tracks or artists... (Press /)" />
-            <button class="btn btn-ghost" id="clearQueueBtn" type="button">Clear Demos</button>
+            <button class="btn btn-ghost" id="clearQueueBtn" type="button">Clear Samples</button>
           </div>
 
           <div class="track-list" id="trackList"></div>
@@ -1490,6 +1863,8 @@
       }
 
       function renderPlaylists() {
+        const countLabel = document.getElementById('libraryCount');
+        if (countLabel) countLabel.textContent = state.tracks.length + (state.tracks.length === 1 ? ' TRACK' : ' TRACKS');
         const container = document.getElementById('playlistPills');
         container.innerHTML = '';
         state.playlists.forEach(pl => {

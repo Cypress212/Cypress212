@@ -2,13 +2,13 @@
   "id": "./",
   "name": "NightWave",
   "short_name": "NightWave",
-  "description": "Offline-ready dark-mode music and podcast player with local audio loading, playlists, 5-band equalizer, and sleep timer.",
+  "description": "Your personal offline music and podcast player.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#06070b",
-  "theme_color": "#22d3ee",
+  "background_color": "#080b12",
+  "theme_color": "#25d6e8",
   "prefer_related_applications": false,
   "icons": [
     {
