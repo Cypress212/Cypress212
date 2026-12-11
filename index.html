@@ -644,8 +644,8 @@
       </div>
 
       <div class="now-header">
-        <div class="now-title" id="nowTitle">Midnight Lo-Fi Chord (Demo)</div>
-        <div class="now-artist" id="nowArtist">NightWave Synth</div>
+        <div class="now-title" id="nowTitle">No Track Loaded</div>
+        <div class="now-artist" id="nowArtist">Tap + to add local audio</div>
       </div>
 
       <div class="vinyl-stage">
@@ -715,7 +715,6 @@
       <div class="drop-footer" id="dropzone">
         <span>Drop MP3, WAV, M4A, OGG, or FLAC here</span>
         <div style="display:flex;gap:6px;">
-          <button class="pill-action" id="clearSamplesBtn" type="button">Clear Demos</button>
           <button class="pill-action" id="browseFilesBtn" type="button">+ Load Audio</button>
         </div>
       </div>
@@ -864,8 +863,7 @@
         search: '',
         sleepMode: 'off',
         sleepRemainingSec: 0,
-        waveProfile: [],
-        demosCleared: false
+        waveProfile: []
       };
 
       const audioEl = document.getElementById('audioEl');
@@ -965,8 +963,7 @@
             eqGains: state.eqGains,
             volume: state.volume,
             speed: state.speed,
-            theme: state.theme,
-            demosCleared: !!state.demosCleared
+            theme: state.theme
           }));
         } catch (e) {}
       }
@@ -984,7 +981,6 @@
           if (typeof p.volume === 'number') state.volume = p.volume;
           if (typeof p.speed === 'number') state.speed = p.speed;
           if (p.theme === 'light' || p.theme === 'dark') state.theme = p.theme;
-          if (typeof p.demosCleared === 'boolean') state.demosCleared = p.demosCleared;
         } catch (e) {}
       }
 
@@ -1024,42 +1020,6 @@
         Array.from(wrap.children).forEach((bar, i) => {
           bar.classList.toggle('played', i < activeCount);
         });
-      }
-
-      function createDemoWavUrl(notes, durationSec, tempoHz) {
-        const sampleRate = 22050;
-        const length = Math.floor(sampleRate * durationSec);
-        const buffer = new ArrayBuffer(44 + length * 2);
-        const view = new DataView(buffer);
-        const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
-        writeStr(0, 'RIFF'); view.setUint32(4, 36 + length * 2, true);
-        writeStr(8, 'WAVE'); writeStr(12, 'fmt ');
-        view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
-        view.setUint32(24, sampleRate, true); view.setUint32(28, sampleRate * 2, true);
-        view.setUint16(32, 2, true); view.setUint16(34, 16, true);
-        writeStr(36, 'data'); view.setUint32(40, length * 2, true);
-        for (let i = 0; i < length; i++) {
-          const t = i / sampleRate;
-          const env = Math.min(1, t * 4) * Math.min(1, (durationSec - t) * 3);
-          const pulse = 0.65 + 0.35 * Math.sin(2 * Math.PI * tempoHz * t);
-          let sample = 0;
-          for (let n = 0; n < notes.length; n++) sample += Math.sin(2 * Math.PI * notes[n] * t) / notes.length;
-          sample = Math.max(-1, Math.min(1, sample * env * pulse * 0.45));
-          view.setInt16(44 + i * 2, sample * 32767, true);
-        }
-        return URL.createObjectURL(new Blob([buffer], { type: 'audio/wav' }));
-      }
-
-      function seedDemoTracks() {
-        const demos = [
-          { id: 'demo-1', title: 'Midnight Lo-Fi Chord (Demo)', artist: 'NightWave Synth', format: 'WAV', duration: 18, url: createDemoWavUrl([220, 261.63, 329.63, 392.0], 18, 0.5), isDemo: true },
-          { id: 'demo-2', title: 'Lilongwe Rain Pad (Demo)', artist: 'NightWave Ambient', format: 'WAV', duration: 20, url: createDemoWavUrl([174.61, 220, 261.63, 349.23], 20, 0.35), isDemo: true },
-          { id: 'demo-3', title: 'Podcast Voice Check (Demo)', artist: 'Sample Episode #01', format: 'WAV', duration: 14, url: createDemoWavUrl([196.0, 293.66, 392.0], 14, 1.2), isDemo: true }
-        ];
-        state.tracks.push(...demos);
-        state.currentTrackId = demos[0].id;
-        const pod = state.playlists.find(p => p.id === 'pod');
-        if (pod) pod.trackIds.push('demo-3');
       }
 
       function ensureAudioGraph() {
@@ -1283,7 +1243,15 @@
         if (state.currentTrackId === trackId) {
           pauseCurrent(); audioEl.removeAttribute('src');
           state.currentTrackId = state.tracks[0] ? state.tracks[0].id : null;
-          if (state.currentTrackId) loadTrack(state.currentTrackId, false);
+          if (state.currentTrackId) {
+            loadTrack(state.currentTrackId, false);
+          } else {
+            document.getElementById('nowTitle').textContent = 'No Track Loaded';
+            document.getElementById('nowArtist').textContent = 'Tap + to add local audio';
+            document.getElementById('currentTime').textContent = '0:00';
+            document.getElementById('totalTime').textContent = '0:00';
+            renderWaveScrubber(0);
+          }
         }
         savePrefs(); renderPlaylists(); renderTracks();
       }
@@ -1496,16 +1464,6 @@
       });
 
       document.getElementById('searchTracks').addEventListener('input', (e) => { state.search = e.target.value; renderTracks(); });
-      document.getElementById('clearSamplesBtn').addEventListener('click', () => {
-        state.demosCleared = true;
-        state.tracks = state.tracks.filter(t => !t.isDemo);
-        if (!state.tracks.some(t => t.id === state.currentTrackId)) {
-          pauseCurrent();
-          state.currentTrackId = state.tracks[0] ? state.tracks[0].id : null;
-          if (state.currentTrackId) loadTrack(state.currentTrackId, false);
-        }
-        savePrefs(); renderPlaylists(); renderTracks(); showToast('Cleared demo tracks');
-      });
 
       document.getElementById('resetEqBtn').addEventListener('click', () => {
         state.eqPreset = 'Flat'; state.eqGains = [0, 0, 0, 0, 0];
@@ -1595,10 +1553,6 @@
           });
         });
 
-        if (!state.demosCleared || state.tracks.length === 0) {
-          seedDemoTracks();
-        }
-
         updateTimerLabels();
         renderPlaylists();
         renderEqualizer();
@@ -1606,6 +1560,8 @@
         if (state.tracks.length) {
           loadTrack(state.tracks[0].id, false);
         } else {
+          generateWaveProfile();
+          renderWaveScrubber(0);
           renderTracks();
         }
         drawRadialWaves();
